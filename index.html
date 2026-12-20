@@ -629,8 +629,8 @@
                         Object.assign(exportPage.style, {
                             transform: 'none',
                             scale: 'none',
-                            zoom: '0',
-                            width: '1700mm',
+                            zoom: '1',
+                            width: '190mm',
                             minWidth: '170mm',
                             maxWidth: '170mm',
                             minHeight: '0',
@@ -649,7 +649,7 @@
 
                         // Ensure all content uses the full printable page width.
                         exportPage.querySelectorAll('.w-full').forEach(node => {
-                            node.style.maxWidth = '80%';
+                            node.style.maxWidth = '100%';
                         });
                         exportPage.querySelectorAll('img').forEach(img => {
                             img.style.maxWidth = '100%';
