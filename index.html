@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#090c12" />
+  <meta name="msapplication-TileImage" content="icon-192.png" href="../images/only-logo.png" />
+  <!-- App Icon for iPhone (Safari) -->
+<link rel="apple-touch-icon" href="../images/only-logo.png" />
+
+<!-- App Icon / Favicon for Android & Browser -->
+<link rel="icon" type="image/png" sizes="192x192" href="../images/only-logo.png" />
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json" />
   <title>Golden Wings Travel — Rental Manager</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -121,7 +130,26 @@
         </div>
       </section>
 
-      <!-- TAB 2: 4-STEP NEW ENTRY FORM (DEFAULT OPEN) -->
+      <!-- TAB 2: BIKE & SCOOTY STATUS -->
+      <section id="view-status" class="hidden space-y-4 fade-in">
+        <div class="glass rounded-2xl p-4 flex justify-between items-center">
+          <div>
+            <h2 class="text-sm font-bold text-amber-400">Live Fleet Status</h2>
+            <p class="text-[11px] text-gray-400">Auto-tracked in 8-hour blocks</p>
+          </div>
+          <div class="text-right text-xs">
+            <span id="status-running-count" class="text-emerald-400 font-bold">0 Running</span>
+            <span class="text-gray-500"> • </span>
+            <span id="status-free-count" class="text-gray-300 font-semibold">0 Free</span>
+          </div>
+        </div>
+
+        <div id="status-list" class="space-y-3">
+          <p class="text-sm text-gray-500 text-center py-6">Loading bikes & scooties...</p>
+        </div>
+      </section>
+
+      <!-- TAB 3: 4-STEP NEW ENTRY FORM (DEFAULT OPEN) -->
       <section id="view-form" class="space-y-4 fade-in">
         <!-- Stepper -->
         <div class="grid grid-cols-4 gap-1.5 text-center text-[11px] font-semibold">
@@ -287,11 +315,15 @@
       </section>
     </main>
 
-    <!-- Bottom Mobile Navigation -->
+    <!-- Bottom Mobile Navigation (3 Tabs) -->
     <nav class="fixed bottom-0 inset-x-0 bg-[#0d121d]/95 backdrop-blur-md border-t border-gray-800/90 flex justify-around py-2.5 z-20">
       <button onclick="switchView('records')" id="nav-records" class="flex flex-col items-center gap-0.5 text-gray-400 text-xs font-semibold">
         <span class="text-base">🗂️</span>
         <span>Cards & Earnings</span>
+      </button>
+      <button onclick="switchView('status')" id="nav-status" class="flex flex-col items-center gap-0.5 text-gray-400 text-xs font-semibold">
+        <span class="text-base">🏍️</span>
+        <span>Status</span>
       </button>
       <button onclick="switchView('form')" id="nav-form" class="flex flex-col items-center gap-0.5 text-amber-400 text-xs font-bold">
         <span class="text-base">➕</span>
@@ -363,8 +395,8 @@
   <!-- ==================== ADD NEW BIKE MODAL ==================== -->
   <div id="new-bike-modal" class="hidden fixed inset-0 bg-black/80 z-40 flex items-center justify-center p-4">
     <div class="glass border border-amber-500/30 rounded-2xl p-5 w-full max-w-sm space-y-3">
-      <h3 class="text-base font-bold text-amber-400">Add New Bike</h3>
-      <input id="modal-bike-name" type="text" placeholder="Bike Name (e.g. Honda Activa 6G)"
+      <h3 class="text-base font-bold text-amber-400">Add New Bike / Scooty</h3>
+      <input id="modal-bike-name" type="text" placeholder="Bike/Scooty Name (e.g. Honda Activa 6G)"
         class="w-full bg-gray-950 border border-gray-700 rounded-xl px-3 py-2 text-sm outline-none" />
       <input id="modal-bike-num" type="text" placeholder="Bike Number (e.g. UK14 CD 5678)"
         class="w-full bg-gray-950 border border-gray-700 rounded-xl px-3 py-2 text-sm uppercase outline-none" />
@@ -400,6 +432,7 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    const EIGHT_HOURS_MS = 8 * 60 * 60 * 1000;
     let dlPhotoDataUrl = "";
     let bikesMap = {};
     let bookingsList = [];
@@ -454,7 +487,7 @@
       if (listenersStarted) return;
       listenersStarted = true;
 
-      // Load bikes
+      // Load bikes (dropdown + live status tab)
       onValue(ref(db, 'bikes'), (snap) => {
         const sel = document.getElementById('bike-select');
         bikesMap = snap.val() || {};
@@ -463,6 +496,7 @@
           ? `<option value="">-- Choose a saved bike --</option>` +
             entries.map(([id, b]) => `<option value="${id}">${b.name} (${b.number}) - ₹${b.rate}/day</option>`).join('')
           : `<option value="">-- No bikes yet (Tap + Bike) --</option>`;
+        window.renderStatus();
       });
 
       // Load bookings & calculate totals
@@ -487,6 +521,138 @@
         window.renderRecords();
       });
     }
+
+    // Format remaining time for 8-hour blocks
+    function formatTimeLeft(endTime) {
+      const diff = endTime - Date.now();
+      if (diff <= 0) return '⏰ 8h Overdue / Due for update';
+      const hrs = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      return `${hrs}h ${mins}m left`;
+    }
+
+    // Render live bike/scooty status cards
+    window.renderStatus = () => {
+      const container = document.getElementById('status-list');
+      const entries = Object.entries(bikesMap);
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="glass rounded-2xl p-6 text-center text-sm text-gray-500">No bikes or scooties added yet. Tap "+ Bike" at the top to add one.</div>`;
+        document.getElementById('status-running-count').innerText = '0 Running';
+        document.getElementById('status-free-count').innerText = '0 Free';
+        return;
+      }
+
+      let runningCount = 0;
+      let freeCount = 0;
+
+      container.innerHTML = entries.map(([id, b]) => {
+        const isRunning = b.status === 'running';
+        if (isRunning) runningCount++;
+        else freeCount++;
+
+        const endTime = b.endTime || 0;
+        const isOverdue = isRunning && endTime > 0 && Date.now() >= endTime;
+        const timeText = isRunning && endTime ? formatTimeLeft(endTime) : '';
+
+        return `
+          <div class="glass rounded-2xl p-4 space-y-3 border ${isOverdue ? 'border-red-500/60' : isRunning ? 'border-emerald-500/40' : 'border-gray-800'}">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <p class="font-bold text-gray-100 text-sm">${b.name || 'Unnamed Vehicle'}</p>
+                <p class="text-xs text-gray-400 mt-0.5">${b.number || 'No Reg No.'} • ₹${b.rate || 0}/day</p>
+                ${isRunning && b.rentedBy ? `<p class="text-[11px] text-amber-300 mt-1">Rider: ${b.rentedBy}</p>` : ''}
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 ${
+                isOverdue
+                  ? 'bg-red-500/20 text-red-400 border border-red-500/40'
+                  : isRunning
+                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                  : 'bg-gray-800 text-gray-400 border border-gray-700'
+              }">
+                ${isOverdue ? 'DUE / CHECK' : isRunning ? 'RUNNING' : 'AVAILABLE'}
+              </span>
+            </div>
+
+            ${isRunning ? `
+              <div class="flex items-center justify-between text-xs bg-gray-950/80 rounded-xl px-3 py-2">
+                <span class="text-gray-400">Next 8h Check:</span>
+                <span class="font-semibold ${isOverdue ? 'text-red-400' : 'text-amber-300'}">${timeText}</span>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="extendBike('${id}')" class="flex-1 bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold py-2 rounded-xl text-xs">
+                  +8h Extend
+                </button>
+                <button onclick="stopBike('${id}')" class="flex-1 bg-red-500/20 border border-red-500/40 text-red-400 font-bold py-2 rounded-xl text-xs">
+                  Stop / Returned
+                </button>
+              </div>
+            ` : `
+              <button onclick="startBike('${id}')" class="w-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold py-2 rounded-xl text-xs">
+                Start Rent (8 hrs)
+              </button>
+            `}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('status-running-count').innerText = `${runningCount} Running`;
+      document.getElementById('status-free-count').innerText = `${freeCount} Free`;
+    };
+
+    // Start rent for 8 hours
+    window.startBike = async (id) => {
+      try {
+        const rider = prompt("Customer name (optional):") || "Walk-in Customer";
+        const now = Date.now();
+        await set(ref(db, `bikes/${id}`), {
+          ...bikesMap[id],
+          status: 'running',
+          rentedBy: rider.trim(),
+          startTime: now,
+          endTime: now + EIGHT_HOURS_MS
+        });
+      } catch (err) {
+        alert("Error starting bike: " + err.message);
+      }
+    };
+
+    // Extend current rent by +8 hours
+    window.extendBike = async (id) => {
+      try {
+        const b = bikesMap[id];
+        const baseTime = Math.max(Date.now(), b.endTime || Date.now());
+        await set(ref(db, `bikes/${id}`), {
+          ...b,
+          status: 'running',
+          endTime: baseTime + EIGHT_HOURS_MS
+        });
+        alert(`${b.name} extended by 8 hours!`);
+      } catch (err) {
+        alert("Error extending bike: " + err.message);
+      }
+    };
+
+    // Stop rent & mark available
+    window.stopBike = async (id) => {
+      try {
+        const b = bikesMap[id];
+        if (!confirm(`Mark ${b.name} (${b.number}) as returned/available?`)) return;
+        await set(ref(db, `bikes/${id}`), {
+          ...b,
+          status: 'available',
+          rentedBy: '',
+          startTime: null,
+          endTime: null
+        });
+      } catch (err) {
+        alert("Error stopping bike: " + err.message);
+      }
+    };
+
+    // Auto-refresh 8-hour timers every minute
+    setInterval(() => {
+      if (Object.keys(bikesMap).length > 0) window.renderStatus();
+    }, 60 * 1000);
 
     // Render clickable booking cards
     window.renderRecords = () => {
@@ -562,18 +728,21 @@
     };
     window.closeDetailModal = () => document.getElementById('detail-modal').classList.add('hidden');
 
-    // Navigation helpers
+    // Bottom navigation switcher (3 tabs)
     window.switchView = (v) => {
       document.getElementById('view-records').classList.toggle('hidden', v !== 'records');
+      document.getElementById('view-status').classList.toggle('hidden', v !== 'status');
       document.getElementById('view-form').classList.toggle('hidden', v !== 'form');
-      document.getElementById('nav-records').className = `flex flex-col items-center gap-0.5 text-xs ${v === 'records' ? 'text-amber-400 font-bold' : 'text-gray-400 font-semibold'}`;
-      document.getElementById('nav-form').className = `flex flex-col items-center gap-0.5 text-xs ${v === 'form' ? 'text-amber-400 font-bold' : 'text-gray-400 font-semibold'}`;
+
+      ['records', 'status', 'form'].forEach(t => {
+        document.getElementById(`nav-${t}`).className =
+          `flex flex-col items-center gap-0.5 text-xs ${v === t ? 'text-amber-400 font-bold' : 'text-gray-400 font-semibold'}`;
+      });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     // Validated step navigation
     window.goToStep = (step) => {
-      // Required for Step 1 -> Step 2 (and any later step)
       if (step > 1) {
         const phone = document.getElementById('cust-phone').value.replace(/\D/g, '');
         const name = document.getElementById('cust-name').value.trim();
@@ -587,7 +756,6 @@
         }
       }
 
-      // Required for Step 2 -> Step 3 (and Step 4)
       if (step > 2) {
         const dl = document.getElementById('cust-dl').value.trim();
         if (!dl) {
@@ -623,7 +791,15 @@
         const number = document.getElementById('modal-bike-num').value.trim().toUpperCase();
         const rate = Number(document.getElementById('modal-bike-rate').value) || 0;
         if (!name || !number) return alert("Enter bike name and number.");
-        await push(ref(db, 'bikes'), { name, number, rate });
+        await push(ref(db, 'bikes'), {
+          name,
+          number,
+          rate,
+          status: 'available',
+          rentedBy: '',
+          startTime: null,
+          endTime: null
+        });
         document.getElementById('modal-bike-name').value = '';
         document.getElementById('modal-bike-num').value = '';
         document.getElementById('modal-bike-rate').value = '';
@@ -751,7 +927,21 @@
           createdAt: new Date().toISOString()
         });
 
+        // Auto-mark selected saved bike as RUNNING for 8 hours
+        const selectedBikeId = document.getElementById('bike-select').value;
+        if (selectedBikeId && bikesMap[selectedBikeId]) {
+          const now = Date.now();
+          await set(ref(db, `bikes/${selectedBikeId}`), {
+            ...bikesMap[selectedBikeId],
+            status: 'running',
+            rentedBy: name,
+            startTime: now,
+            endTime: now + EIGHT_HOURS_MS
+          });
+        }
+
         ['cust-phone','cust-name','cust-alt','cust-dl','bike-name','bike-number','cust-stay','cust-address'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('bike-select').value = '';
         document.getElementById('pay-rent').value = '';
         document.getElementById('pay-security').value = 1000;
         document.getElementById('pay-paid').value = 0;
