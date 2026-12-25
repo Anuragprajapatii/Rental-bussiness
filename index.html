@@ -3,31 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#090c12" />
-  <meta name="msapplication-TileImage" content="icon-192.png" href="../images/only-logo.png" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="msapplication-TileColor" content="#000000" />
+  <meta name="msapplication-TileImage" content="../images/only-logo.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Golden Wings" />
+
   <!-- App Icon for iPhone (Safari) -->
-<link rel="apple-touch-icon" href="../images/only-logo.png" />
+  <link rel="apple-touch-icon" href="../images/only-logo.png" />
+  <!-- App Icon / Favicon for Android & Browser -->
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/only-logo.png" />
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
 
-<!-- App Icon / Favicon for Android & Browser -->
-<link rel="icon" type="image/png" sizes="192x192" href="../images/only-logo.png" />
-
-<!-- PWA Manifest -->
-<link rel="manifest" href="manifest.json" />
   <title>Golden Wings Travel — Rental Manager</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * { -webkit-tap-highlight-color: transparent; }
     body {
-      background: radial-gradient(circle at top, #182032 0%, #090c12 55%);
+      background: radial-gradient(circle at top, #171206 0%, #050505 45%, #000000 100%);
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .glass {
-      background: rgba(17, 24, 39, 0.78);
+      background: rgba(12, 12, 12, 0.9);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.2);
     }
     .gold-grad {
-      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+      background: linear-gradient(135deg, #c9971c 0%, #f0c94d 50%, #a87b0e 100%);
     }
     .fade-in { animation: fadeIn 0.25s ease-out; }
     @keyframes fadeIn {
@@ -36,36 +41,36 @@
     }
   </style>
 </head>
-<body class="text-gray-100 min-h-screen">
+<body class="text-zinc-100 min-h-screen">
 
   <!-- ==================== LOGIN SCREEN ==================== -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-5">
-    <div class="glass w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-5 fade-in">
+    <div class="glass w-full max-w-sm rounded-3xl p-6 shadow-2xl shadow-black space-y-5 fade-in">
       <div class="text-center space-y-1">
-        <div class="w-14 h-14 mx-auto rounded-2xl gold-grad flex items-center justify-center text-gray-950 text-2xl font-black shadow-lg shadow-amber-500/20">
+        <div class="w-14 h-14 mx-auto rounded-2xl gold-grad flex items-center justify-center text-black text-2xl font-black shadow-lg shadow-[#d4af37]/20">
           GW
         </div>
-        <h1 class="text-xl font-bold tracking-wide text-amber-400 pt-2">GOLDEN WINGS TRAVEL</h1>
-        <p class="text-xs text-gray-400">Protected Admin Access • Sign in to continue</p>
+        <h1 class="text-xl font-bold tracking-wide text-[#e5be49] pt-2">GOLDEN WINGS TRAVEL</h1>
+        <p class="text-xs text-zinc-400">Protected Admin Access • Sign in to continue</p>
       </div>
 
       <form onsubmit="handleLogin(event)" class="space-y-3">
         <div>
-          <label class="text-xs text-gray-400">Admin Email</label>
+          <label class="text-xs text-zinc-400">Admin Email</label>
           <input id="login-email" type="email" required placeholder="admin@goldenwings.com"
-            class="w-full mt-1 bg-gray-950/90 border border-gray-700/80 rounded-xl px-3.5 py-2.5 text-sm focus:border-amber-400 outline-none" />
+            class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm focus:border-[#d4af37] outline-none" />
         </div>
         <div>
-          <label class="text-xs text-gray-400">Password</label>
+          <label class="text-xs text-zinc-400">Password</label>
           <input id="login-password" type="password" required placeholder="••••••••"
-            class="w-full mt-1 bg-gray-950/90 border border-gray-700/80 rounded-xl px-3.5 py-2.5 text-sm focus:border-amber-400 outline-none" />
+            class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm focus:border-[#d4af37] outline-none" />
         </div>
         <p id="auth-error" class="text-xs text-red-400 hidden break-words"></p>
-        <button id="login-btn" type="submit" class="w-full gold-grad text-gray-950 font-bold py-2.5 rounded-xl shadow-lg shadow-amber-500/20">
+        <button id="login-btn" type="submit" class="w-full gold-grad text-black font-bold py-2.5 rounded-xl shadow-lg shadow-[#d4af37]/15">
           Sign In Securely
         </button>
       </form>
-      <p class="text-[11px] text-center text-gray-500">
+      <p class="text-[11px] text-center text-zinc-500">
         Authorized staff only. All entries sync to Firebase.
       </p>
     </div>
@@ -75,19 +80,19 @@
   <div id="app-shell" class="hidden pb-24">
 
     <!-- Header -->
-    <header class="sticky top-0 z-20 bg-[#0d121d]/90 backdrop-blur-md border-b border-amber-500/20 px-4 py-3 flex items-center justify-between">
+    <header class="sticky top-0 z-20 bg-black/95 backdrop-blur-md border-b border-[#d4af37]/20 px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl gold-grad flex items-center justify-center text-gray-950 font-black text-sm">GW</div>
+        <div class="w-9 h-9 rounded-xl gold-grad flex items-center justify-center text-black font-black text-sm">GW</div>
         <div>
-          <h1 class="text-sm font-bold text-amber-400 tracking-wide leading-tight">GOLDEN WINGS</h1>
-          <p class="text-[10px] text-gray-400">Bike Rental Manager</p>
+          <h1 class="text-sm font-bold text-[#e5be49] tracking-wide leading-tight">GOLDEN WINGS</h1>
+          <p class="text-[10px] text-zinc-400">Bike Rental Manager</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="openNewBikeModal()" class="bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-semibold px-2.5 py-1.5 rounded-lg">
+        <button onclick="openNewBikeModal()" class="bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#e5be49] text-xs font-semibold px-2.5 py-1.5 rounded-lg">
           + Bike
         </button>
-        <button onclick="handleLogout()" title="Logout" class="bg-gray-800 border border-gray-700 text-gray-300 text-xs px-2.5 py-1.5 rounded-lg">
+        <button onclick="handleLogout()" title="Logout" class="bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs px-2.5 py-1.5 rounded-lg">
           Logout
         </button>
       </div>
@@ -98,23 +103,23 @@
       <!-- TAB 1: DASHBOARD / SAVED CARDS -->
       <section id="view-records" class="hidden space-y-4 fade-in">
         <!-- Total Earnings Summary Card -->
-        <div class="rounded-2xl p-4 bg-gradient-to-br from-amber-500/20 via-[#151c2c] to-[#0f1420] border border-amber-500/30 shadow-xl">
+        <div class="rounded-2xl p-4 bg-gradient-to-br from-[#d4af37]/15 via-[#0d0d0d] to-black border border-[#d4af37]/30 shadow-xl shadow-black">
           <div class="flex justify-between items-start">
             <div>
-              <p class="text-[11px] uppercase tracking-wider text-amber-300/80 font-semibold">Total Rent Earned</p>
-              <h2 id="stat-rent" class="text-3xl font-black text-amber-400 mt-0.5">₹0</h2>
+              <p class="text-[11px] uppercase tracking-wider text-[#e5be49]/80 font-semibold">Total Rent Earned</p>
+              <h2 id="stat-rent" class="text-3xl font-black text-[#e5be49] mt-0.5">₹0</h2>
             </div>
             <span class="text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-full font-semibold">
               <span id="stat-count">0</span> Bookings
             </span>
           </div>
-          <div class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-white/10 text-xs">
+          <div class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-[#d4af37]/15 text-xs">
             <div>
-              <p class="text-gray-400">Security Held</p>
-              <p id="stat-security" class="text-sm font-bold text-gray-100 mt-0.5">₹0</p>
+              <p class="text-zinc-400">Security Held</p>
+              <p id="stat-security" class="text-sm font-bold text-zinc-100 mt-0.5">₹0</p>
             </div>
             <div>
-              <p class="text-gray-400">Total Collected (Paid)</p>
+              <p class="text-zinc-400">Total Collected (Paid)</p>
               <p id="stat-paid" class="text-sm font-bold text-emerald-400 mt-0.5">₹0</p>
             </div>
           </div>
@@ -122,11 +127,11 @@
 
         <!-- Search Bar -->
         <input id="search-input" type="text" oninput="renderRecords()" placeholder="Search by name, phone, or bike number..."
-          class="w-full glass rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-amber-400 placeholder:text-gray-500" />
+          class="w-full glass rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#d4af37] placeholder:text-zinc-500" />
 
         <!-- Booking Cards List -->
         <div id="records-list" class="space-y-3">
-          <p class="text-sm text-gray-500 text-center py-6">Loading bookings from Firebase...</p>
+          <p class="text-sm text-zinc-500 text-center py-6">Loading bookings from Firebase...</p>
         </div>
       </section>
 
@@ -134,18 +139,18 @@
       <section id="view-status" class="hidden space-y-4 fade-in">
         <div class="glass rounded-2xl p-4 flex justify-between items-center">
           <div>
-            <h2 class="text-sm font-bold text-amber-400">Live Fleet Status</h2>
-            <p class="text-[11px] text-gray-400">Auto-tracked in 8-hour blocks</p>
+            <h2 class="text-sm font-bold text-[#e5be49]">Live Fleet Status</h2>
+            <p class="text-[11px] text-zinc-400">Auto-tracked in 8-hour blocks</p>
           </div>
           <div class="text-right text-xs">
             <span id="status-running-count" class="text-emerald-400 font-bold">0 Running</span>
-            <span class="text-gray-500"> • </span>
-            <span id="status-free-count" class="text-gray-300 font-semibold">0 Free</span>
+            <span class="text-zinc-600"> • </span>
+            <span id="status-free-count" class="text-zinc-300 font-semibold">0 Free</span>
           </div>
         </div>
 
         <div id="status-list" class="space-y-3">
-          <p class="text-sm text-gray-500 text-center py-6">Loading bikes & scooties...</p>
+          <p class="text-sm text-zinc-500 text-center py-6">Loading bikes & scooties...</p>
         </div>
       </section>
 
@@ -153,161 +158,194 @@
       <section id="view-form" class="space-y-4 fade-in">
         <!-- Stepper -->
         <div class="grid grid-cols-4 gap-1.5 text-center text-[11px] font-semibold">
-          <button onclick="goToStep(1)" id="prog-1" class="py-1.5 rounded-lg gold-grad text-gray-950">1. Info</button>
-          <button onclick="goToStep(2)" id="prog-2" class="py-1.5 rounded-lg bg-gray-800/80 text-gray-400">2. DL</button>
-          <button onclick="goToStep(3)" id="prog-3" class="py-1.5 rounded-lg bg-gray-800/80 text-gray-400">3. Bike</button>
-          <button onclick="goToStep(4)" id="prog-4" class="py-1.5 rounded-lg bg-gray-800/80 text-gray-400">4. Pay</button>
+          <button onclick="goToStep(1)" id="prog-1" class="py-1.5 rounded-lg gold-grad text-black">1. Info</button>
+          <button onclick="goToStep(2)" id="prog-2" class="py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">2. ID</button>
+          <button onclick="goToStep(3)" id="prog-3" class="py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">3. Bike</button>
+          <button onclick="goToStep(4)" id="prog-4" class="py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">4. Pay</button>
         </div>
 
         <!-- Step 1: Basic Details -->
         <div id="step-1" class="glass rounded-2xl p-4 space-y-3">
           <div class="flex justify-between items-center">
-            <h2 class="text-sm font-bold text-amber-400">Step 1: Basic Details</h2>
-            <span id="lookup-status" class="text-[11px] text-gray-400"></span>
+            <h2 class="text-sm font-bold text-[#e5be49]">Step 1: Basic Details</h2>
+            <span id="lookup-status" class="text-[11px] text-zinc-400"></span>
           </div>
           <div>
-            <label class="text-xs text-gray-400">Phone Number (10 digits) <span class="text-red-400">*</span></label>
+            <label class="text-xs text-zinc-400">Phone Number (10 digits) <span class="text-red-400">*</span></label>
             <input id="cust-phone" type="tel" maxlength="10" required placeholder="Enter customer phone"
               oninput="lookupCustomer(this.value)"
-              class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:border-amber-400 outline-none" />
+              class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm focus:border-[#d4af37] outline-none" />
           </div>
           <div>
-            <label class="text-xs text-gray-400">Full Name <span class="text-red-400">*</span></label>
+            <label class="text-xs text-zinc-400">Full Name <span class="text-red-400">*</span></label>
             <input id="cust-name" type="text" required placeholder="Customer full name"
-              class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:border-amber-400 outline-none" />
+              class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm focus:border-[#d4af37] outline-none" />
           </div>
           <div>
-            <label class="text-xs text-gray-400">Email / Alternate Phone</label>
+            <label class="text-xs text-zinc-400">Email / Alternate Phone</label>
             <input id="cust-alt" type="text" placeholder="Optional"
-              class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:border-amber-400 outline-none" />
+              class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm focus:border-[#d4af37] outline-none" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="text-xs text-gray-400">Pickup Date</label>
+              <label class="text-xs text-zinc-400">Pickup Date</label>
               <input id="pickup-date" type="date"
-                class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2 text-sm focus:border-amber-400 outline-none" />
+                class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2 text-sm focus:border-[#d4af37] outline-none" />
             </div>
             <div>
-              <label class="text-xs text-gray-400">Return Date</label>
+              <label class="text-xs text-zinc-400">Return Date</label>
               <input id="return-date" type="date"
-                class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2 text-sm focus:border-amber-400 outline-none" />
+                class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2 text-sm focus:border-[#d4af37] outline-none" />
             </div>
             <div class="col-span-2">
-              <label class="text-xs text-gray-400">Time</label>
+              <label class="text-xs text-zinc-400">Time</label>
               <input id="entry-time" type="time"
-                class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:border-amber-400 outline-none" />
+                class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm focus:border-[#d4af37] outline-none" />
             </div>
           </div>
-          <button onclick="goToStep(2)" class="w-full gold-grad text-gray-950 font-bold py-2.5 rounded-xl mt-2">
-            Next: DL & Photo →
+          <button onclick="goToStep(2)" class="w-full gold-grad text-black font-bold py-2.5 rounded-xl mt-2">
+            Next: DL & Aadhaar →
           </button>
         </div>
 
-        <!-- Step 2: DL & Photo -->
+        <!-- Step 2: DL & Aadhaar Photos -->
         <div id="step-2" class="hidden glass rounded-2xl p-4 space-y-4">
-          <h2 class="text-sm font-bold text-amber-400">Step 2: Driving License & Photo</h2>
+          <h2 class="text-sm font-bold text-[#e5be49]">Step 2: Driving License & Aadhaar</h2>
           <div>
-            <label class="text-xs text-gray-400">Driving License (DL) Number <span class="text-red-400">*</span></label>
+            <label class="text-xs text-zinc-400">Driving License (DL) Number <span class="text-red-400">*</span></label>
             <input id="cust-dl" type="text" required placeholder="e.g. UK14 20220012345"
-              class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm uppercase focus:border-amber-400 outline-none" />
+              class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm uppercase focus:border-[#d4af37] outline-none" />
           </div>
+
+          <!-- DL Photo -->
           <div class="space-y-2">
-            <label class="text-xs text-gray-400 block">DL Photo (Take Photo or Gallery) <span class="text-red-400">*</span></label>
+            <label class="text-xs text-zinc-400 block">DL Photo (Take Photo or Gallery) <span class="text-red-400">*</span></label>
             <div class="grid grid-cols-2 gap-3">
-              <label class="bg-amber-500/15 border border-amber-500/40 text-amber-300 text-center py-3 rounded-xl text-xs font-semibold cursor-pointer">
+              <label class="bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#e5be49] text-center py-3 rounded-xl text-xs font-semibold cursor-pointer">
                 📷 Take Photo
                 <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)" />
               </label>
-              <label class="bg-gray-800 border border-gray-700 text-gray-200 text-center py-3 rounded-xl text-xs font-semibold cursor-pointer">
+              <label class="bg-zinc-900 border border-zinc-800 text-zinc-200 text-center py-3 rounded-xl text-xs font-semibold cursor-pointer">
                 🖼️ From Gallery
                 <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
               </label>
             </div>
             <div id="photo-preview-box" class="hidden mt-2">
-              <img id="dl-preview" src="" alt="DL Preview" class="w-full max-h-56 object-contain rounded-xl border border-gray-700 bg-black" />
-              <button type="button" onclick="clearPhoto()" class="mt-1.5 text-xs text-red-400 underline">Remove Photo</button>
+              <img id="dl-preview" src="" alt="DL Preview" class="w-full max-h-56 object-contain rounded-xl border border-zinc-800 bg-black" />
+              <button type="button" onclick="clearPhoto()" class="mt-1.5 text-xs text-red-400 underline">Remove DL Photo</button>
             </div>
           </div>
+
+          <!-- Aadhaar Card Photo -->
+          <div class="space-y-2 pt-3 border-t border-zinc-800/80">
+            <label class="text-xs text-zinc-400 block">Aadhaar Card Photo (Take Photo or Gallery)</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#e5be49] text-center py-3 rounded-xl text-xs font-semibold cursor-pointer">
+                📷 Take Photo
+                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleAadhaarUpload(event)" />
+              </label>
+              <label class="bg-zinc-900 border border-zinc-800 text-zinc-200 text-center py-3 rounded-xl text-xs font-semibold cursor-pointer">
+                🖼️ From Gallery
+                <input type="file" accept="image/*" class="hidden" onchange="handleAadhaarUpload(event)" />
+              </label>
+            </div>
+            <div id="aadhaar-preview-box" class="hidden mt-2">
+              <img id="aadhaar-preview" src="" alt="Aadhaar Preview" class="w-full max-h-56 object-contain rounded-xl border border-zinc-800 bg-black" />
+              <button type="button" onclick="clearAadhaar()" class="mt-1.5 text-xs text-red-400 underline">Remove Aadhaar Photo</button>
+            </div>
+          </div>
+
           <div class="flex gap-2">
-            <button onclick="goToStep(1)" class="flex-1 bg-gray-800 py-2.5 rounded-xl text-sm font-semibold">← Back</button>
-            <button onclick="goToStep(3)" class="flex-1 gold-grad text-gray-950 py-2.5 rounded-xl text-sm font-bold">Next: Bike →</button>
+            <button onclick="goToStep(1)" class="flex-1 bg-zinc-900 border border-zinc-800 py-2.5 rounded-xl text-sm font-semibold">← Back</button>
+            <button onclick="goToStep(3)" class="flex-1 gold-grad text-black py-2.5 rounded-xl text-sm font-bold">Next: Bike →</button>
           </div>
         </div>
 
         <!-- Step 3: Bike & Address -->
         <div id="step-3" class="hidden glass rounded-2xl p-4 space-y-3">
-          <h2 class="text-sm font-bold text-amber-400">Step 3: Bike & Address</h2>
+          <h2 class="text-sm font-bold text-[#e5be49]">Step 3: Bike & Address</h2>
           <div>
-            <label class="text-xs text-gray-400">Select Saved Bike</label>
+            <label class="text-xs text-zinc-400">Select Saved Bike</label>
             <select id="bike-select" onchange="onBikeSelect(this.value)"
-              class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm outline-none">
+              class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#d4af37]">
               <option value="">-- Loading saved bikes --</option>
             </select>
           </div>
           <div>
-            <label class="text-xs text-gray-400">Bike Name / Model</label>
+            <label class="text-xs text-zinc-400">Bike Name / Model</label>
             <input id="bike-name" type="text" placeholder="e.g. Royal Enfield Classic 350"
-              class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:border-amber-400 outline-none" />
+              class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm focus:border-[#d4af37] outline-none" />
           </div>
           <div>
-            <label class="text-xs text-gray-400">Bike Number (Registration No.)</label>
+            <label class="text-xs text-zinc-400">Bike Number (Registration No.)</label>
             <input id="bike-number" type="text" placeholder="e.g. UK14 AB 1234"
-              class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm uppercase focus:border-amber-400 outline-none" />
+              class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm uppercase focus:border-[#d4af37] outline-none" />
           </div>
           <div>
-            <label class="text-xs text-gray-400">Current Stay / Hotel Address</label>
+            <label class="text-xs text-zinc-400">Current Stay / Hotel Address</label>
             <input id="cust-stay" type="text" placeholder="Hotel / Ashram name in Rishikesh"
-              class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:border-amber-400 outline-none" />
+              class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm focus:border-[#d4af37] outline-none" />
           </div>
           <div>
-            <label class="text-xs text-gray-400">Permanent Address</label>
+            <label class="text-xs text-zinc-400">Permanent Address</label>
             <textarea id="cust-address" rows="2" placeholder="Full home address"
-              class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2 text-sm focus:border-amber-400 outline-none"></textarea>
+              class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2 text-sm focus:border-[#d4af37] outline-none"></textarea>
           </div>
           <div class="flex gap-2">
-            <button onclick="goToStep(2)" class="flex-1 bg-gray-800 py-2.5 rounded-xl text-sm font-semibold">← Back</button>
-            <button onclick="goToStep(4)" class="flex-1 gold-grad text-gray-950 py-2.5 rounded-xl text-sm font-bold">Next: Pay →</button>
+            <button onclick="goToStep(2)" class="flex-1 bg-zinc-900 border border-zinc-800 py-2.5 rounded-xl text-sm font-semibold">← Back</button>
+            <button onclick="goToStep(4)" class="flex-1 gold-grad text-black py-2.5 rounded-xl text-sm font-bold">Next: Pay →</button>
           </div>
         </div>
 
-        <!-- Step 4: Payment -->
+        <!-- Step 4: Payment & QR -->
         <div id="step-4" class="hidden glass rounded-2xl p-4 space-y-3">
-          <h2 class="text-sm font-bold text-amber-400">Step 4: Payment Details</h2>
+          <h2 class="text-sm font-bold text-[#e5be49]">Step 4: Payment Details</h2>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="text-xs text-gray-400">Rental Amount (₹) <span class="text-red-400">*</span></label>
+              <label class="text-xs text-zinc-400">Rental Amount (₹) <span class="text-red-400">*</span></label>
               <input id="pay-rent" type="number" min="1" required placeholder="Enter amount" oninput="calcBalance()"
-                class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-amber-400" />
+                class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#d4af37]" />
             </div>
             <div>
-              <label class="text-xs text-gray-400">Security Deposit (₹)</label>
+              <label class="text-xs text-zinc-400">Security Deposit (₹)</label>
               <input id="pay-security" type="number" value="1000" oninput="calcBalance()"
-                class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm outline-none" />
+                class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#d4af37]" />
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="text-xs text-gray-400">Paid Now (₹)</label>
+              <label class="text-xs text-zinc-400">Paid Now (₹)</label>
               <input id="pay-paid" type="number" value="0" oninput="calcBalance()"
-                class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm outline-none" />
+                class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#d4af37]" />
             </div>
             <div>
-              <label class="text-xs text-gray-400">Payment Mode</label>
+              <label class="text-xs text-zinc-400">Payment Mode</label>
               <select id="pay-mode"
-                class="w-full mt-1 bg-gray-950 border border-gray-700 rounded-xl px-3 py-2.5 text-sm outline-none">
+                class="w-full mt-1 bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#d4af37]">
                 <option value="UPI">UPI</option>
                 <option value="Cash">Cash</option>
                 <option value="Card">Card</option>
               </select>
             </div>
           </div>
-          <div class="bg-gray-950/90 border border-gray-800 rounded-xl p-3.5 flex justify-between items-center text-sm">
-            <span class="text-gray-400">Balance Due</span>
-            <span id="pay-balance" class="font-black text-amber-400 text-lg">₹1000</span>
+          <div class="bg-black border border-[#d4af37]/20 rounded-xl p-3.5 flex justify-between items-center text-sm">
+            <span class="text-zinc-400">Balance Due</span>
+            <span id="pay-balance" class="font-black text-[#e5be49] text-lg">₹1000</span>
           </div>
+
+          <!-- Payment QR Code -->
+          <div class="bg-black border border-[#d4af37]/25 rounded-2xl p-3.5 text-center space-y-2">
+            <p class="text-xs font-semibold text-[#e5be49]">Scan QR to Pay (UPI)</p>
+            <div class="bg-white rounded-xl p-2 inline-block">
+              <!-- Replace src="qr.png" with your actual QR image path -->
+              <img id="payment-qr" src="sujalqr.jpeg" alt="Payment QR Code" class="w-44 h-44 object-contain mx-auto" />
+            </div>
+            <p class="text-[10px] text-zinc-500">Show this QR to the customer for instant UPI payment</p>
+          </div>
+
           <div class="flex gap-2 pt-1">
-            <button onclick="goToStep(3)" class="flex-1 bg-gray-800 py-2.5 rounded-xl text-sm font-semibold">← Back</button>
-            <button onclick="submitBooking()" class="flex-[2] bg-emerald-500 text-gray-950 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-emerald-500/20">
+            <button onclick="goToStep(3)" class="flex-1 bg-zinc-900 border border-zinc-800 py-2.5 rounded-xl text-sm font-semibold">← Back</button>
+            <button onclick="submitBooking()" class="flex-[2] bg-emerald-500 text-black py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-emerald-500/20">
               Save Entry ✓
             </button>
           </div>
@@ -316,16 +354,16 @@
     </main>
 
     <!-- Bottom Mobile Navigation (3 Tabs) -->
-    <nav class="fixed bottom-0 inset-x-0 bg-[#0d121d]/95 backdrop-blur-md border-t border-gray-800/90 flex justify-around py-2.5 z-20">
-      <button onclick="switchView('records')" id="nav-records" class="flex flex-col items-center gap-0.5 text-gray-400 text-xs font-semibold">
+    <nav class="fixed bottom-0 inset-x-0 bg-black/95 backdrop-blur-md border-t border-[#d4af37]/20 flex justify-around py-2.5 z-20">
+      <button onclick="switchView('records')" id="nav-records" class="flex flex-col items-center gap-0.5 text-zinc-400 text-xs font-semibold">
         <span class="text-base">🗂️</span>
         <span>Cards & Earnings</span>
       </button>
-      <button onclick="switchView('status')" id="nav-status" class="flex flex-col items-center gap-0.5 text-gray-400 text-xs font-semibold">
+      <button onclick="switchView('status')" id="nav-status" class="flex flex-col items-center gap-0.5 text-zinc-400 text-xs font-semibold">
         <span class="text-base">🏍️</span>
         <span>Status</span>
       </button>
-      <button onclick="switchView('form')" id="nav-form" class="flex flex-col items-center gap-0.5 text-amber-400 text-xs font-bold">
+      <button onclick="switchView('form')" id="nav-form" class="flex flex-col items-center gap-0.5 text-[#e5be49] text-xs font-bold">
         <span class="text-base">➕</span>
         <span>New Entry</span>
       </button>
@@ -333,56 +371,61 @@
   </div>
 
   <!-- ==================== CARD DETAIL MODAL ==================== -->
-  <div id="detail-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-[#111827] border-t sm:border border-amber-500/30 rounded-t-3xl sm:rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 fade-in">
-      <div class="flex justify-between items-start border-b border-gray-800 pb-3">
+  <div id="detail-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#0b0b0b] border-t sm:border border-[#d4af37]/30 rounded-t-3xl sm:rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 fade-in">
+      <div class="flex justify-between items-start border-b border-zinc-800 pb-3">
         <div>
-          <h3 id="det-name" class="text-lg font-bold text-amber-400"></h3>
-          <p id="det-phone" class="text-xs text-gray-400"></p>
+          <h3 id="det-name" class="text-lg font-bold text-[#e5be49]"></h3>
+          <p id="det-phone" class="text-xs text-zinc-400"></p>
         </div>
-        <button onclick="closeDetailModal()" class="bg-gray-800 text-gray-300 w-8 h-8 rounded-full font-bold">×</button>
+        <button onclick="closeDetailModal()" class="bg-zinc-900 border border-zinc-800 text-zinc-300 w-8 h-8 rounded-full font-bold">×</button>
       </div>
 
       <div id="det-photo-wrap" class="hidden">
-        <p class="text-[11px] text-gray-400 mb-1">Driving License Photo</p>
-        <img id="det-photo" src="" alt="DL Photo" class="w-full max-h-56 object-contain rounded-xl border border-gray-700 bg-black" />
+        <p class="text-[11px] text-zinc-400 mb-1">Driving License Photo</p>
+        <img id="det-photo" src="" alt="DL Photo" class="w-full max-h-56 object-contain rounded-xl border border-zinc-800 bg-black" />
+      </div>
+
+      <div id="det-aadhaar-wrap" class="hidden">
+        <p class="text-[11px] text-zinc-400 mb-1">Aadhaar Card Photo</p>
+        <img id="det-aadhaar" src="" alt="Aadhaar Photo" class="w-full max-h-56 object-contain rounded-xl border border-zinc-800 bg-black" />
       </div>
 
       <div class="grid grid-cols-2 gap-2.5 text-xs">
-        <div class="bg-gray-950 rounded-xl p-2.5">
-          <p class="text-gray-500">DL Number</p>
-          <p id="det-dl" class="font-semibold text-gray-100 mt-0.5"></p>
+        <div class="bg-black border border-zinc-900 rounded-xl p-2.5">
+          <p class="text-zinc-500">DL Number</p>
+          <p id="det-dl" class="font-semibold text-zinc-100 mt-0.5"></p>
         </div>
-        <div class="bg-gray-950 rounded-xl p-2.5">
-          <p class="text-gray-500">Alt / Email</p>
-          <p id="det-alt" class="font-semibold text-gray-100 mt-0.5 break-all"></p>
+        <div class="bg-black border border-zinc-900 rounded-xl p-2.5">
+          <p class="text-zinc-500">Alt / Email</p>
+          <p id="det-alt" class="font-semibold text-zinc-100 mt-0.5 break-all"></p>
         </div>
-        <div class="bg-gray-950 rounded-xl p-2.5">
-          <p class="text-gray-500">Bike</p>
-          <p id="det-bike" class="font-semibold text-gray-100 mt-0.5"></p>
+        <div class="bg-black border border-zinc-900 rounded-xl p-2.5">
+          <p class="text-zinc-500">Bike</p>
+          <p id="det-bike" class="font-semibold text-zinc-100 mt-0.5"></p>
         </div>
-        <div class="bg-gray-950 rounded-xl p-2.5">
-          <p class="text-gray-500">Dates & Time</p>
-          <p id="det-dates" class="font-semibold text-gray-100 mt-0.5"></p>
+        <div class="bg-black border border-zinc-900 rounded-xl p-2.5">
+          <p class="text-zinc-500">Dates & Time</p>
+          <p id="det-dates" class="font-semibold text-zinc-100 mt-0.5"></p>
         </div>
       </div>
 
-      <div class="bg-gray-950 rounded-xl p-3 text-xs space-y-1">
-        <p class="text-gray-500">Stay / Hotel Address</p>
-        <p id="det-stay" class="text-gray-200"></p>
-        <p class="text-gray-500 pt-2">Permanent Address</p>
-        <p id="det-address" class="text-gray-200"></p>
+      <div class="bg-black border border-zinc-900 rounded-xl p-3 text-xs space-y-1">
+        <p class="text-zinc-500">Stay / Hotel Address</p>
+        <p id="det-stay" class="text-zinc-200"></p>
+        <p class="text-zinc-500 pt-2">Permanent Address</p>
+        <p id="det-address" class="text-zinc-200"></p>
       </div>
 
-      <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 grid grid-cols-2 gap-2 text-xs">
-        <div>Rent: <strong id="det-rent" class="text-amber-300"></strong></div>
-        <div>Security: <strong id="det-security" class="text-gray-100"></strong></div>
+      <div class="bg-[#d4af37]/10 border border-[#d4af37]/30 rounded-xl p-3 grid grid-cols-2 gap-2 text-xs">
+        <div>Rent: <strong id="det-rent" class="text-[#e5be49]"></strong></div>
+        <div>Security: <strong id="det-security" class="text-zinc-100"></strong></div>
         <div>Paid (<span id="det-mode"></span>): <strong id="det-paid" class="text-emerald-400"></strong></div>
         <div>Balance: <strong id="det-balance" class="text-red-400"></strong></div>
       </div>
 
       <div class="flex gap-2 pt-1">
-        <a id="det-wa-btn" href="#" target="_blank" class="flex-[2] bg-emerald-500 text-gray-950 text-center font-bold py-2.5 rounded-xl text-xs">
+        <a id="det-wa-btn" href="#" target="_blank" class="flex-[2] bg-emerald-500 text-black text-center font-bold py-2.5 rounded-xl text-xs">
           Send Receipt on WhatsApp
         </a>
         <button id="det-del-btn" class="flex-1 bg-red-500/15 border border-red-500/40 text-red-400 font-semibold py-2.5 rounded-xl text-xs">
@@ -393,18 +436,18 @@
   </div>
 
   <!-- ==================== ADD NEW BIKE MODAL ==================== -->
-  <div id="new-bike-modal" class="hidden fixed inset-0 bg-black/80 z-40 flex items-center justify-center p-4">
-    <div class="glass border border-amber-500/30 rounded-2xl p-5 w-full max-w-sm space-y-3">
-      <h3 class="text-base font-bold text-amber-400">Add New Bike / Scooty</h3>
+  <div id="new-bike-modal" class="hidden fixed inset-0 bg-black/85 z-40 flex items-center justify-center p-4">
+    <div class="glass border border-[#d4af37]/30 rounded-2xl p-5 w-full max-w-sm space-y-3">
+      <h3 class="text-base font-bold text-[#e5be49]">Add New Bike / Scooty</h3>
       <input id="modal-bike-name" type="text" placeholder="Bike/Scooty Name (e.g. Honda Activa 6G)"
-        class="w-full bg-gray-950 border border-gray-700 rounded-xl px-3 py-2 text-sm outline-none" />
+        class="w-full bg-black border border-zinc-800 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#d4af37]" />
       <input id="modal-bike-num" type="text" placeholder="Bike Number (e.g. UK14 CD 5678)"
-        class="w-full bg-gray-950 border border-gray-700 rounded-xl px-3 py-2 text-sm uppercase outline-none" />
+        class="w-full bg-black border border-zinc-800 rounded-xl px-3 py-2 text-sm uppercase outline-none focus:border-[#d4af37]" />
       <input id="modal-bike-rate" type="number" placeholder="Daily Rate (₹)"
-        class="w-full bg-gray-950 border border-gray-700 rounded-xl px-3 py-2 text-sm outline-none" />
+        class="w-full bg-black border border-zinc-800 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#d4af37]" />
       <div class="flex gap-2 pt-2">
-        <button onclick="closeNewBikeModal()" class="flex-1 bg-gray-800 py-2 rounded-xl text-sm">Cancel</button>
-        <button onclick="saveNewBike()" class="flex-1 gold-grad text-gray-950 font-bold py-2 rounded-xl text-sm">Save</button>
+        <button onclick="closeNewBikeModal()" class="flex-1 bg-zinc-900 border border-zinc-800 py-2 rounded-xl text-sm">Cancel</button>
+        <button onclick="saveNewBike()" class="flex-1 gold-grad text-black font-bold py-2 rounded-xl text-sm">Save</button>
       </div>
     </div>
   </div>
@@ -434,6 +477,7 @@
 
     const EIGHT_HOURS_MS = 8 * 60 * 60 * 1000;
     let dlPhotoDataUrl = "";
+    let aadhaarPhotoDataUrl = "";
     let bikesMap = {};
     let bookingsList = [];
 
@@ -536,7 +580,7 @@
       const container = document.getElementById('status-list');
       const entries = Object.entries(bikesMap);
       if (entries.length === 0) {
-        container.innerHTML = `<div class="glass rounded-2xl p-6 text-center text-sm text-gray-500">No bikes or scooties added yet. Tap "+ Bike" at the top to add one.</div>`;
+        container.innerHTML = `<div class="glass rounded-2xl p-6 text-center text-sm text-zinc-500">No bikes or scooties added yet. Tap "+ Bike" at the top to add one.</div>`;
         document.getElementById('status-running-count').innerText = '0 Running';
         document.getElementById('status-free-count').innerText = '0 Free';
         return;
@@ -555,31 +599,31 @@
         const timeText = isRunning && endTime ? formatTimeLeft(endTime) : '';
 
         return `
-          <div class="glass rounded-2xl p-4 space-y-3 border ${isOverdue ? 'border-red-500/60' : isRunning ? 'border-emerald-500/40' : 'border-gray-800'}">
+          <div class="glass rounded-2xl p-4 space-y-3 border ${isOverdue ? 'border-red-500/60' : isRunning ? 'border-emerald-500/40' : 'border-zinc-800'}">
             <div class="flex justify-between items-start gap-2">
               <div>
-                <p class="font-bold text-gray-100 text-sm">${b.name || 'Unnamed Vehicle'}</p>
-                <p class="text-xs text-gray-400 mt-0.5">${b.number || 'No Reg No.'} • ₹${b.rate || 0}/day</p>
-                ${isRunning && b.rentedBy ? `<p class="text-[11px] text-amber-300 mt-1">Rider: ${b.rentedBy}</p>` : ''}
+                <p class="font-bold text-zinc-100 text-sm">${b.name || 'Unnamed Vehicle'}</p>
+                <p class="text-xs text-zinc-400 mt-0.5">${b.number || 'No Reg No.'} • ₹${b.rate || 0}/day</p>
+                ${isRunning && b.rentedBy ? `<p class="text-[11px] text-[#e5be49] mt-1">Rider: ${b.rentedBy}</p>` : ''}
               </div>
               <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 ${
                 isOverdue
                   ? 'bg-red-500/20 text-red-400 border border-red-500/40'
                   : isRunning
                   ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'bg-gray-800 text-gray-400 border border-gray-700'
+                  : 'bg-zinc-900 text-zinc-400 border border-zinc-800'
               }">
                 ${isOverdue ? 'DUE / CHECK' : isRunning ? 'RUNNING' : 'AVAILABLE'}
               </span>
             </div>
 
             ${isRunning ? `
-              <div class="flex items-center justify-between text-xs bg-gray-950/80 rounded-xl px-3 py-2">
-                <span class="text-gray-400">Next 8h Check:</span>
-                <span class="font-semibold ${isOverdue ? 'text-red-400' : 'text-amber-300'}">${timeText}</span>
+              <div class="flex items-center justify-between text-xs bg-black border border-zinc-900 rounded-xl px-3 py-2">
+                <span class="text-zinc-400">Next 8h Check:</span>
+                <span class="font-semibold ${isOverdue ? 'text-red-400' : 'text-[#e5be49]'}">${timeText}</span>
               </div>
               <div class="flex gap-2">
-                <button onclick="extendBike('${id}')" class="flex-1 bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold py-2 rounded-xl text-xs">
+                <button onclick="extendBike('${id}')" class="flex-1 bg-[#d4af37]/20 border border-[#d4af37]/40 text-[#e5be49] font-bold py-2 rounded-xl text-xs">
                   +8h Extend
                 </button>
                 <button onclick="stopBike('${id}')" class="flex-1 bg-red-500/20 border border-red-500/40 text-red-400 font-bold py-2 rounded-xl text-xs">
@@ -665,21 +709,21 @@
 
       const container = document.getElementById('records-list');
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="glass rounded-2xl p-6 text-center text-sm text-gray-500">No bookings found. Tap "New Entry" to add one.</div>`;
+        container.innerHTML = `<div class="glass rounded-2xl p-6 text-center text-sm text-zinc-500">No bookings found. Tap "New Entry" to add one.</div>`;
         return;
       }
 
       container.innerHTML = filtered.map(b => {
         const bal = Number(b.payment?.balance || 0);
         return `
-          <button onclick="openDetail('${b.id}')" class="w-full text-left glass hover:border-amber-400/50 transition rounded-2xl p-4 flex justify-between items-center gap-3">
+          <button onclick="openDetail('${b.id}')" class="w-full text-left glass hover:border-[#d4af37]/50 transition rounded-2xl p-4 flex justify-between items-center gap-3">
             <div class="min-w-0">
-              <p class="font-bold text-gray-100 truncate">${b.customer?.name || 'Unnamed'}</p>
-              <p class="text-xs text-gray-400 mt-0.5">${b.customer?.phone || ''} • ${b.bike?.number || 'No Bike No.'}</p>
-              <p class="text-[11px] text-amber-300/90 mt-1">${b.dates?.pickupDate || ''} → ${b.dates?.returnDate || ''}${b.dates?.entryTime ? ' • ' + b.dates.entryTime : ''}</p>
+              <p class="font-bold text-zinc-100 truncate">${b.customer?.name || 'Unnamed'}</p>
+              <p class="text-xs text-zinc-400 mt-0.5">${b.customer?.phone || ''} • ${b.bike?.number || 'No Bike No.'}</p>
+              <p class="text-[11px] text-[#e5be49]/90 mt-1">${b.dates?.pickupDate || ''} → ${b.dates?.returnDate || ''}${b.dates?.entryTime ? ' • ' + b.dates.entryTime : ''}</p>
             </div>
             <div class="text-right shrink-0">
-              <p class="text-base font-black text-amber-400">₹${b.payment?.rent || 0}</p>
+              <p class="text-base font-black text-[#e5be49]">₹${b.payment?.rent || 0}</p>
               <p class="text-[10px] mt-0.5 ${bal > 0 ? 'text-red-400' : 'text-emerald-400'} font-semibold">
                 ${bal > 0 ? `Due ₹${bal}` : 'Paid ✓'}
               </p>
@@ -714,6 +758,14 @@
         photoWrap.classList.add('hidden');
       }
 
+      const aadhaarWrap = document.getElementById('det-aadhaar-wrap');
+      if (b.aadhaarPhoto) {
+        document.getElementById('det-aadhaar').src = b.aadhaarPhoto;
+        aadhaarWrap.classList.remove('hidden');
+      } else {
+        aadhaarWrap.classList.add('hidden');
+      }
+
       const msg = `*Golden Wings Travel - Receipt*\nName: ${b.customer?.name}\nPhone: ${b.customer?.phone}\nDL: ${b.customer?.dl}\nBike: ${b.bike?.name} (${b.bike?.number})\nDates: ${b.dates?.pickupDate} to ${b.dates?.returnDate}${b.dates?.entryTime ? ' (' + b.dates.entryTime + ')' : ''}\nRent: ₹${b.payment?.rent} | Security: ₹${b.payment?.security}\nPaid (${b.payment?.mode}): ₹${b.payment?.paid} | Balance: ₹${b.payment?.balance}`;
       document.getElementById('det-wa-btn').href = `https://wa.me/91${b.customer?.phone}?text=${encodeURIComponent(msg)}`;
 
@@ -736,7 +788,7 @@
 
       ['records', 'status', 'form'].forEach(t => {
         document.getElementById(`nav-${t}`).className =
-          `flex flex-col items-center gap-0.5 text-xs ${v === t ? 'text-amber-400 font-bold' : 'text-gray-400 font-semibold'}`;
+          `flex flex-col items-center gap-0.5 text-xs ${v === t ? 'text-[#e5be49] font-bold' : 'text-zinc-400 font-semibold'}`;
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -770,7 +822,7 @@
       [1, 2, 3, 4].forEach(s => {
         document.getElementById(`step-${s}`).classList.toggle('hidden', s !== step);
         document.getElementById(`prog-${s}`).className =
-          s === step ? 'py-1.5 rounded-lg gold-grad text-gray-950' : 'py-1.5 rounded-lg bg-gray-800/80 text-gray-400';
+          s === step ? 'py-1.5 rounded-lg gold-grad text-black' : 'py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400';
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -830,15 +882,20 @@
           document.getElementById('dl-preview').src = dlPhotoDataUrl;
           document.getElementById('photo-preview-box').classList.remove('hidden');
         }
+        if (c.aadhaarPhoto) {
+          aadhaarPhotoDataUrl = c.aadhaarPhoto;
+          document.getElementById('aadhaar-preview').src = aadhaarPhotoDataUrl;
+          document.getElementById('aadhaar-preview-box').classList.remove('hidden');
+        }
         status.innerText = '✓ Repeat customer loaded';
         status.className = 'text-[11px] text-emerald-400 font-semibold';
       } else {
         status.innerText = 'New customer';
-        status.className = 'text-[11px] text-amber-400';
+        status.className = 'text-[11px] text-[#e5be49]';
       }
     };
 
-    // Photo compression
+    // DL Photo compression
     window.handlePhotoUpload = (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -864,6 +921,34 @@
       dlPhotoDataUrl = '';
       document.getElementById('dl-preview').src = '';
       document.getElementById('photo-preview-box').classList.add('hidden');
+    };
+
+    // Aadhaar Photo compression
+    window.handleAadhaarUpload = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 700 / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          aadhaarPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          document.getElementById('aadhaar-preview').src = aadhaarPhotoDataUrl;
+          document.getElementById('aadhaar-preview-box').classList.remove('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearAadhaar = () => {
+      aadhaarPhotoDataUrl = '';
+      document.getElementById('aadhaar-preview').src = '';
+      document.getElementById('aadhaar-preview-box').classList.add('hidden');
     };
 
     window.calcBalance = () => {
@@ -917,13 +1002,18 @@
           return alert("Please enter a valid Rental Amount (greater than ₹0).");
         }
 
-        await set(ref(db, `customers/${phone}`), { name, phone, alt, dl, stay, address, dlPhoto: dlPhotoDataUrl });
+        await set(ref(db, `customers/${phone}`), {
+          name, phone, alt, dl, stay, address,
+          dlPhoto: dlPhotoDataUrl,
+          aadhaarPhoto: aadhaarPhotoDataUrl
+        });
         await push(ref(db, 'bookings'), {
           customer: { name, phone, alt, dl, stay, address },
           bike: { name: bikeName, number: bikeNumber },
           dates: { pickupDate, returnDate, entryTime },
           payment: { rent, security, paid, balance, mode },
           dlPhoto: dlPhotoDataUrl,
+          aadhaarPhoto: aadhaarPhotoDataUrl,
           createdAt: new Date().toISOString()
         });
 
@@ -946,6 +1036,7 @@
         document.getElementById('pay-security').value = 1000;
         document.getElementById('pay-paid').value = 0;
         window.clearPhoto();
+        window.clearAadhaar();
         setDefaultDateTime();
         window.calcBalance();
         window.goToStep(1);
